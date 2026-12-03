@@ -1,0 +1,52 @@
+name: smartfix_praktikum
+description: "SmartFix Praktikum - aplikasi inventaris & perbaikan smartphone, versi sederhana tanpa backend (Hanggara Winasis, 124240125)."
+publish_to: 'none'
+version: 1.0.0+1
+
+# Batas SDK sengaja ^3.13.2 (bukan ^3.14.0 dari template) supaya
+# `flutter pub get` tetap jalan di Dart 3.13.2 milik Gara.
+environment:
+  sdk: ^3.13.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # HTTP Request (data dinamis & API, JSON, Future/async/await)
+  http: ^1.6.0
+
+  # Local Storage: Hive (data) + SharedPreferences (sesi/pengaturan)
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  shared_preferences: ^2.5.6
+
+  # Notifikasi lokal
+  flutter_local_notifications: ^23.0.2
+  timezone: ^0.11.2
+
+  # Push Notification (Firebase Cloud Messaging).
+  # Kode push sudah ditulis di lib/services/push_notification_service.dart
+  # dan dipanggil secara aman (try/catch) dari main.dart. Agar push
+  # benar-benar masuk, ganti file PLACEHOLDER
+  # android/app/google-services.json dengan file asli dari Firebase
+  # Console (lihat README.md). Tanpa file asli, aplikasi tetap jalan;
+  # push hanya berstatus "belum dikonfigurasi".
+  firebase_core: ^3.8.0
+  firebase_messaging: ^15.1.4
+
+  # LBS: lokasi + peta (OpenStreetMap, tanpa API key)
+  geolocator: ^14.1.1
+  flutter_map: ^8.3.2
+  latlong2: ^0.10.1
+
+  material_ui: any
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
